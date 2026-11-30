@@ -1,0 +1,117 @@
+jmv-expander — expander graphs from GRH (Jao–Miller–Venkatesan, Theorem 1.1 for K = ℚ and Corollary 1.3), in Lean 4
+Copyright 2026 Touko Ursin
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes, or is derived from, the works listed below. Each is licensed under the
+Apache License, Version 2.0.
+
+1. Zeta23
+   https://github.com/anthropics/formal-math, directory zeta23/,
+   commit db8472ee0fe3ebea21765160a6e3a04f5eaba4c5. Copyright 2026 Anthropic, PBC.
+
+   - vendor/zeta23/ is a subset of Zeta23: the 107 Lean files that this project's build uses,
+     ported to Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The port was made
+     in the companion project chebyshev-bias (item 4). Every file of the subset that differs from
+     upstream (51 files) carries a notice saying so, directly below its copyright header. Zeta23's
+     own LICENSE and NOTICE are kept in vendor/zeta23/.
+   - Short passages of proofs in JMVExpander/CB/SmoothZeta.lean and JMVExpander/CB/ZeroSums.lean
+     (both through chebyshev-bias), in JMVExpander/PsiZeta/Window.lean and in
+     JMVExpander/PsiChi1/Window.lean are adapted from Zeta23 (Zeta23/WeilEF/ZeroSummability.lean,
+     Zeta23/ThmE/EFLitChi.lean, Zeta23/Tail.lean). Each of these files says so in its header.
+
+   The NOTICE file of Zeta23 reads:
+
+    Zeta23 — a Lean 4 formalization of critical-line zero-proportion theorems
+    Copyright 2026 Anthropic, PBC
+
+    This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+    This product includes software derived from PrimeNumberTheoremAnd
+    (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd),
+    Copyright the PrimeNumberTheoremAnd contributors, licensed under the Apache License, Version 2.0.
+    The derived files are the ones under Zeta23/FromPNTPlus/; each carries its upstream notice
+    (source file, upstream commit, original copyright line) and a description of the local modifications.
+    Some of those files in turn derive from mathlib (https://github.com/leanprover-community/mathlib4),
+    Copyright the mathlib contributors, Apache License, Version 2.0; their original headers are preserved.
+
+    This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and
+    mathlib4 with its standard dependency set — fetched by the build tool from their public repositories at the
+    revisions pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and
+    plausible are released under the Apache License, Version 2.0; Cli (leanprover/lean4-cli) is released under the
+    MIT License (Copyright (c) 2021 Marc Huisinga). None of these dependencies is included in this repository.
+
+2. PrimeNumberTheoremAnd
+   https://github.com/AlexKontorovich/PrimeNumberTheoremAnd.
+   Copyright the PrimeNumberTheoremAnd contributors.
+
+   Included through Zeta23: the files under vendor/zeta23/Zeta23/FromPNTPlus/ derive from it. Each
+   carries its upstream notice (source file, upstream commit, original copyright line) and a
+   description of the modifications.
+
+3. Mathlib
+   https://github.com/leanprover-community/mathlib4. Copyright the Mathlib contributors.
+
+   - vendor/zeta23/Zeta23/Compat/LinearCombinationPrime.lean is a copy of Mathlib's former file
+     Mathlib/Tactic/LinearCombination'.lean, Copyright (c) 2022 Abby J. Goldberg (authors: Abby J.
+     Goldberg, Mario Carneiro). It was added for the port and is not part of upstream Zeta23.
+   - Some files under vendor/zeta23/Zeta23/FromPNTPlus/ derive from Mathlib through
+     PrimeNumberTheoremAnd; their original headers are preserved.
+
+4. chebyshev-bias
+   A companion project by the same authors (Chebyshev's bias from GRH, in Lean 4).
+   Copyright 2026 Touko Ursin.
+
+   - The nine files under JMVExpander/CB/ come from chebyshev-bias: Cutoffs.lean, Defs.lean,
+     FT.lean, GammaTermB.lean, SmoothChi.lean, SmoothZeta.lean and ZeroSums.lean from
+     ChebyshevBias/EF/, Iface.lean from ChebyshevBias/Iface.lean, and GammaDefs.lean from
+     ChebyshevBias/Race4/Defs.lean. Changes: import lines renamed to this project's module names;
+     ZeroSums.lean, Iface.lean and GammaDefs.lean are trimmed to the parts this project uses. Each
+     file keeps the chebyshev-bias copyright header and says what was changed.
+   - The lemmas integrableOn_sum_div and sum_inv_log_mul in JMVExpander/CharSum/Abel.lean are
+     adapted from ChebyshevBias/Arith/Abel.lean. The proofs of window_sum_le and sum_le_of_key in
+     JMVExpander/PsiZeta/Window.lean follow ChebyshevBias.ZeroSums.summable_of_key.
+   - The port of Zeta23 in vendor/zeta23/ (item 1) is the one made in chebyshev-bias.
+
+   The NOTICE file of chebyshev-bias lists Zeta23, PrimeNumberTheoremAnd, Mathlib, Formal
+   Conjectures and grh-lean. The parts of chebyshev-bias included here derive from Zeta23 and,
+   through it, from PrimeNumberTheoremAnd and Mathlib (items 1 to 3). The parts of chebyshev-bias
+   that derive from Formal Conjectures and from grh-lean are not included in this product.
+
+5. grh-lean
+   https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207.
+   Copyright 2026 Anthropic, PBC.
+
+   JMVExpander/Upstream.lean reproduces the definition DirichletLNonvanishingRightOfHalf
+   (grh/src/Statements.lean) and the name and type of the theorem LFunction_ne_zero_of_half_lt_re
+   (grh/src/Main.lean). Change: the theorem is declared as an axiom. No proof from grh-lean is
+   included.
+
+   The NOTICE file of grh-lean (grh/NOTICE) reads:
+
+    GRH: a Lean 4 proof of the Generalized Riemann Hypothesis for Dirichlet L-functions (readable edition)
+    Copyright 2026 Anthropic, PBC
+
+    This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+    This product is a rewriting of Levent Alpöge's Lean proof (see README.md). src/Statements.lean and the names and
+    types of the five theorems in src/Main.lean are taken from that proof unchanged; lakefile.toml is adapted from it.
+
+    This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+    (https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+    dependencies. The build tool fetches Mathlib and its dependencies from their public repositories at the revisions
+    pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible
+    under the Apache License, Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c) 2021
+    mhuisi).
+
+    Some declarations, or parts of their proofs, adapt definitions, statements and proofs from Mathlib, with changes
+    (copyright the Mathlib authors, Apache License, Version 2.0).
+    See ATTRIBUTION.md.
+
+   (The file ATTRIBUTION.md it refers to lists declarations inside grh-lean's proofs. None of them
+   is included in this product.)
+
+This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and
+Mathlib with its dependency set, fetched by the build tool at the revisions pinned in
+lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and
+plausible under the Apache License, Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License.
